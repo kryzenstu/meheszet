@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aranykaptár Méhészet — Prémium kézműves méz a Bakonyból</title>
+  <meta name="description" content="Három generáció kézműves méhészete a Bakony virágairól. Vegyszermentes, lassan érlelt, hidegen pergetett méz 1962 óta. Kovács Bence, Bakonyszentlászló." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FAF6EE;
+      --honey: #C9821C;
+      --honey-light: #E8B547;
+      --forest: #2D4A2B;
+      --brown-dark: #3A2817;
+      --brown-mid: #7A5C3A;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--brown-dark);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    .font-serif { font-family: var(--serif); font-feature-settings: "liga" 1, "kern" 1; }
+    .font-sans  { font-family: var(--sans); }
+
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--honey); outline-offset: 2px; }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1rem; }
+    @media (min-width: 640px)  { .container { padding: 0 1.5rem; } }
+    @media (min-width: 1024px) { .container { padding: 0 2rem; } }
+
+    /* ── NAVIGATION ── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      transition: background 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    #navbar.scrolled {
+      background: rgba(250,246,238,0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border-bottom: 1px solid rgba(201,130,28,0.1);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    @media (min-width: 1024px) { .nav-inner { height: 80px; } }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; cursor: pointer;
+    }
+    .nav-logo span {
+      font-family: var(--serif); font-size: 1.25rem; font-weight: 600;
+      color: var(--brown-dark); letter-spacing: 0.025em;
+      transition: color 0.15s;
+    }
+    .nav-logo:hover span { color: var(--honey); }
+
+    .nav-links { display: none; list-style: none; gap: 2rem; }
+    @media (min-width: 1024px) { .nav-links { display: flex; align-items: center; } }
+    .nav-links button {
+      background: none; border: none; cursor: pointer;
+      font-family: var(--sans); font-size: 0.875rem; color: var(--brown-mid);
+      letter-spacing: 0.025em; transition: color 0.15s;
+    }
+    .nav-links button:hover { color: var(--honey); }
+
+    .btn-primary {
+      background: var(--honey); color: var(--cream);
+      font-family: var(--sans); font-size: 0.875rem; font-weight: 500;
+      padding: 0.625rem 1.25rem; border-radius: 1rem; border: none;
+      cursor: pointer; letter-spacing: 0.025em;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      transition: background 0.15s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary:hover { background: var(--honey-light); }
+
+    .btn-outline {
+      background: transparent; color: var(--brown-dark);
+      font-family: var(--sans); font-size: 0.875rem; font-weight: 500;
+      padding: 0.625rem 1.25rem; border-radius: 1rem;
+      border: 1px solid rgba(58,40,23,0.2); cursor: pointer;
+      letter-spacing: 0.025em; transition: border-color 0.15s, color 0.15s;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-outline:hover { border-color: var(--honey); color: var(--honey); }
+
+    .nav-cta { display: none; }
+    @media (min-width: 1024px) { .nav-cta { display: block; } }
+
+    .hamburger {
+      display: flex; background: none; border: none; cursor: pointer;
+      color: var(--brown-dark); padding: 8px; transition: color 0.15s;
+    }
+    .hamburger:hover { color: var(--honey); }
+    @media (min-width: 1024px) { .hamburger { display: none; } }
+
+    /* Mobile menu */
+    #mobile-overlay {
+      display: none; position: fixed; inset: 0; z-index: 40;
+      background: rgba(58,40,23,0.2); backdrop-filter: blur(4px);
+    }
+    #mobile-menu {
+      position: fixed; top: 0; right: -300px; bottom: 0; z-index: 50;
+      width: 288px; background: var(--cream); box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+      display: flex; flex-direction: column;
+      transition: right 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    #mobile-menu.open { right: 0; }
+    #mobile-overlay.open { display: block; }
+
+    .mobile-menu-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem; border-bottom: 1px solid rgba(201,130,28,0.1);
+    }
+    .mobile-menu-header .nav-logo span { font-size: 1.125rem; }
+    .mobile-close { background: none; border: none; cursor: pointer; padding: 4px; color: var(--brown-mid); }
+    .mobile-close:hover { color: var(--honey); }
+
+    .mobile-nav-links { flex: 1; padding: 2rem 1.5rem; list-style: none; display: flex; flex-direction: column; gap: 1.5rem; }
+    .mobile-nav-links button {
+      background: none; border: none; cursor: pointer;
+      font-family: var(--sans); font-size: 1rem; color: var(--brown-dark);
+      text-align: left; width: 100%; transition: color 0.15s;
+    }
+    .mobile-nav-links button:hover { color: var(--honey); }
+    .mobile-menu-footer { padding: 1.5rem; border-top: 1px solid rgba(201,130,28,0.1); }
+    .mobile-menu-footer .btn-primary { width: 100%; justify-content: center; padding: 0.75rem; }
+
+    /* ── HERO ── */
+    #fooldal {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 64px; overflow: hidden;
+    }
+    @media (min-width: 1024px) { #fooldal { padding-top: 80px; } }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--cream) 60%, rgba(251,191,36,0.15) 100%);
+      pointer-events: none;
+    }
+    .hero-circle-1 {
+      position: absolute; top: -8rem; right: -8rem;
+      width: 24rem; height: 24rem; border-radius: 50%;
+      background: rgba(201,130,28,0.05); pointer-events: none;
+    }
+    .hero-circle-2 {
+      position: absolute; bottom: -4rem; left: -4rem;
+      width: 16rem; height: 16rem; border-radius: 50%;
+      background: rgba(45,74,43,0.05); pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative; width: 100%; padding: 4rem 0;
+    }
+    @media (min-width: 1024px) { .hero-inner { padding: 6rem 0; } }
+
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center;
+    }
+    @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+
+    .hero-text { order: 2; }
+    @media (min-width: 1024px) { .hero-text { order: 1; } }
+
+    .hero-eyebrow {
+      font-family: var(--sans); font-size: 0.75rem; font-weight: 600;
+      color: var(--honey-light); text-transform: uppercase; letter-spacing: 0.2em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-h1 {
+      font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 600; line-height: 1.1; color: var(--brown-dark);
+      margin-bottom: 1.5rem;
+    }
+    .hero-h1 .accent { color: var(--honey); font-style: italic; }
+
+    .hero-sub {
+      font-family: var(--sans); font-size: 1rem; color: var(--brown-mid);
+      line-height: 1.7; margin-bottom: 2.5rem; max-width: 28rem;
+    }
+    @media (min-width: 1024px) { .hero-sub { font-size: 1.125rem; } }
+
+    .hero-btns { display: flex; flex-direction: column; gap: 0.75rem; }
+    @media (min-width: 640px) { .hero-btns { flex-direction: row; } }
+
+    .hero-stats {
+      display: flex; align-items: center; gap: 1.5rem;
+      margin-top: 3rem; padding-top: 2rem;
+      border-top: 1px solid rgba(201,130,28,0.15);
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat-val { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--honey); }
+    .hero-stat-label { font-family: var(--sans); font-size: 0.75rem; color: var(--brown-mid); margin-top: 2px; }
+
+    .hero-image-wrap { order: 1; }
+    @media (min-width: 1024px) { .hero-image-wrap { order: 2; } }
+
+    .hero-img-frame {
+      position: relative; aspect-ratio: 4/5; border-radius: 1rem;
+      overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+    }
+    .hero-img-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(58,40,23,0.2), transparent);
+    }
+
+    .hero-badge {
+      position: absolute; bottom: 0.75rem; left: 0.75rem;
+      background: var(--cream); border-radius: 1rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12); padding: 0.75rem 1rem;
+      display: flex; align-items: center; gap: 0.75rem;
+      border: 1px solid rgba(201,130,28,0.15);
+    }
+    @media (min-width: 640px) { .hero-badge { bottom: -1rem; left: -1rem; } }
+    .hero-badge-icon {
+      width: 40px; height: 40px; border-radius: 0.75rem;
+      background: rgba(201,130,28,0.1); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .hero-badge-title { font-family: var(--serif); font-size: 0.875rem; font-weight: 600; color: var(--brown-dark); }
+    .hero-badge-sub { font-family: var(--sans); font-size: 0.75rem; color: var(--brown-mid); }
+
+    .hero-thumb {
+      display: none; position: absolute; top: -1rem; right: -1rem;
+      width: 112px; height: 112px; border-radius: 1rem; overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12); border: 2px solid var(--cream);
+    }
+    @media (min-width: 640px) { .hero-thumb { display: block; } }
+    .hero-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .scroll-indicator {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      color: rgba(122,92,58,0.6); background: none; border: none; cursor: pointer;
+      transition: color 0.15s;
+    }
+    .scroll-indicator:hover { color: var(--honey); }
+    .scroll-indicator span { font-family: var(--sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .scroll-arrow { animation: bounce 1.5s ease-in-out infinite; }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+    /* ── SECTION COMMON ── */
+    section { position: relative; }
+    .section-eyebrow {
+      font-family: var(--sans); font-size: 0.75rem; font-weight: 600;
+      color: var(--honey-light); text-transform: uppercase; letter-spacing: 0.2em;
+      margin-bottom: 1rem; display: block;
+    }
+    .section-h2 {
+      font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.75rem);
+      font-weight: 600; color: var(--brown-dark); line-height: 1.15;
+    }
+    .section-h2 .accent { color: var(--honey); font-style: italic; }
+
+    /* ── STORY ── */
+    #rolunk { padding: 6rem 0; background: var(--cream); }
+    @media (min-width: 1024px) { #rolunk { padding: 8rem 0; } }
+
+    .story-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: start; }
+    @media (min-width: 1024px) { .story-grid { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+
+    .story-text p { font-family: var(--sans); font-size: 1rem; color: var(--brown-mid); line-height: 1.75; margin-bottom: 1.5rem; }
+    @media (min-width: 1024px) { .story-text p { font-size: 1.125rem; } }
+
+    blockquote {
+      border-left: 4px solid var(--honey); padding-left: 1.5rem; padding-top: 4px; padding-bottom: 4px;
+      margin-top: 1.5rem;
+    }
+    blockquote p { font-family: var(--serif); font-size: 1.25rem; font-style: italic; color: var(--brown-dark); line-height: 1.5; margin: 0; }
+    @media (min-width: 1024px) { blockquote p { font-size: 1.5rem; } }
+    blockquote footer { font-family: var(--sans); font-size: 0.875rem; color: var(--brown-mid); margin-top: 0.75rem; }
+
+    .gen-card {
+      display: flex; align-items: center; gap: 1rem;
+      background: rgba(255,255,255,0.6); border-radius: 1rem; padding: 0.75rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid rgba(201,130,28,0.1);
+      margin-bottom: 1rem; transition: box-shadow 0.2s;
+    }
+    .gen-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .gen-photo { width: 80px; height: 80px; border-radius: 0.75rem; overflow: hidden; flex-shrink: 0; }
+    .gen-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .gen-photo.grayscale img { filter: grayscale(100%) brightness(0.9); }
+    .gen-photo.sepia img { filter: sepia(100%) brightness(0.95); }
+    .gen-label { font-family: var(--sans); font-size: 0.75rem; font-weight: 600; color: var(--honey); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 4px; }
+    .gen-name { font-family: var(--serif); font-size: 1.125rem; font-weight: 600; color: var(--brown-dark); }
+
+    .stats-grid {
+      display: grid; grid-template-columns: 1fr 1fr; margin-top: 5rem;
+      border-radius: 1rem; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      background: rgba(201,130,28,0.15);
+      gap: 1px;
+    }
+    @media (min-width: 1024px) { .stats-grid { grid-template-columns: repeat(4,1fr); } }
+    .stat-cell {
+      background: var(--cream); padding: 2rem; text-align: center;
+      transition: background 0.15s;
+    }
+    .stat-cell:hover { background: rgba(201,130,28,0.05); }
+    .stat-val { font-family: var(--serif); font-size: 2.5rem; font-weight: 600; color: var(--honey); display: block; }
+    @media (min-width: 1024px) { .stat-val { font-size: 3rem; } }
+    .stat-label { font-family: var(--sans); font-size: 0.75rem; color: var(--brown-mid); margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* ── PRODUCTS ── */
+    #termekek { padding: 6rem 0; background: linear-gradient(to bottom, rgba(251,191,36,0.1), var(--cream)); }
+    @media (min-width: 1024px) { #termekek { padding: 8rem 0; } }
+
+    .products-header { margin-bottom: 3.5rem; }
+    .products-title-row { display: flex; flex-direction: column; gap: 1rem; }
+    @media (min-width: 640px) { .products-title-row { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .products-sub { font-family: var(--sans); font-size: 0.875rem; color: var(--brown-mid); max-width: 18rem; }
+    @media (min-width: 640px) { .products-sub { text-align: right; } }
+
+    .products-grid {
+      display: grid; grid-template-columns: 1fr; gap: 1.5rem;
+    }
+    @media (min-width: 640px) { .products-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .products-grid { grid-template-columns: repeat(3,1fr); } }
+
+    .product-card {
+      background: rgba(255,255,255,0.7); border-radius: 1rem; overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid rgba(201,130,28,0.08);
+      display: flex; flex-direction: column;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .product-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.1); transform: translateY(-4px); }
+
+    .product-img { position: relative; aspect-ratio: 4/3; overflow: hidden; background: rgba(251,191,36,0.2); }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; display: block; }
+    .product-card:hover .product-img img { transform: scale(1.05); }
+    .product-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(58,40,23,0.1), transparent); }
+    .product-tag {
+      position: absolute; top: 0.75rem; left: 0.75rem;
+      font-family: var(--sans); font-size: 0.75rem; font-weight: 600;
+      padding: 3px 10px; border-radius: 9999px;
+    }
+    .tag-honey   { background: var(--honey); color: var(--cream); }
+    .tag-forest  { background: rgba(45,74,43,0.9); color: var(--cream); }
+    .tag-amber   { background: rgba(120,53,15,0.9); color: var(--cream); }
+    .tag-season  { background: rgba(45,74,43,0.9); color: var(--cream); }
+    .tag-health  { background: rgba(45,74,43,0.9); color: var(--cream); }
+    .tag-gift    { background: rgba(232,181,71,0.9); color: var(--brown-dark); }
+
+    .product-body { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
+    .product-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .product-name { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--brown-dark); }
+    .product-weight { font-family: var(--sans); font-size: 0.75rem; color: var(--brown-mid); }
+    .product-price { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--honey); flex-shrink: 0; }
+    .product-desc { font-family: var(--sans); font-size: 0.875rem; color: var(--brown-mid); line-height: 1.6; flex: 1; margin-bottom: 1.25rem; }
+
+    .btn-cart {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid rgba(201,130,28,0.3); color: var(--honey);
+      font-family: var(--sans); font-size: 0.875rem; font-weight: 500;
+      padding: 0.625rem; border-radius: 0.75rem; background: transparent; cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .btn-cart:hover { background: var(--honey); color: var(--cream); border-color: var(--honey); }
+
+    .products-disclaimer { font-family: var(--sans); font-size: 0.75rem; color: rgba(122,92,58,0.5); text-align: center; margin-top: 2.5rem; }
+
+    /* ── CALENDAR ── */
+    #nap { padding: 6rem 0; background: var(--cream); }
+    @media (min-width: 1024px) { #nap { padding: 8rem 0; } }
+
+    .calendar-header { text-align: center; margin-bottom: 4rem; }
+    .calendar-sub { font-family: var(--sans); font-size: 1rem; color: var(--brown-mid); margin-top: 1rem; max-width: 36rem; margin-left: auto; margin-right: auto; line-height: 1.7; }
+
+    .seasons-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .seasons-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .seasons-grid { grid-template-columns: repeat(4,1fr); } }
+
+    .season-card {
+      border-radius: 1rem; padding: 1.5rem;
+      display: flex; flex-direction: column; gap: 1rem;
+      transition: box-shadow 0.3s; border: 1px solid transparent;
+    }
+    .season-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    .season-spring { background: rgba(252,231,243,0.8); border-color: rgba(249,168,212,0.5); }
+    .season-summer { background: rgba(255,251,235,0.8); border-color: rgba(253,230,138,0.5); }
+    .season-autumn { background: rgba(255,247,237,0.8); border-color: rgba(254,215,170,0.5); }
+    .season-winter { background: rgba(239,246,255,0.8); border-color: rgba(191,219,254,0.5); }
+
+    .season-icon-wrap {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .season-icon {
+      width: 40px; height: 40px; border-radius: 0.75rem; background: rgba(255,255,255,0.8);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08); flex-shrink: 0;
+    }
+    .season-name { font-family: var(--serif); font-size: 1.125rem; font-weight: 600; color: var(--brown-dark); }
+    .season-months { font-family: var(--sans); font-size: 0.75rem; font-weight: 500; }
+    .season-spring .season-months { color: #db2777; }
+    .season-summer .season-months { color: var(--honey); }
+    .season-autumn .season-months { color: #ea580c; }
+    .season-winter .season-months { color: #3b82f6; }
+
+    .season-title { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--brown-dark); line-height: 1.3; }
+    .season-desc { font-family: var(--sans); font-size: 0.875rem; color: var(--brown-mid); line-height: 1.6; flex: 1; }
+    .season-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .season-tag {
+      font-family: var(--sans); font-size: 0.75rem; font-weight: 500;
+      background: rgba(255,255,255,0.7); color: var(--brown-dark);
+      padding: 4px 10px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.8);
+    }
+
+    .timeline { display: none; align-items: center; justify-content: center; margin-top: 2rem; }
+    @media (min-width: 1024px) { .timeline { display: flex; } }
+    .timeline-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-spring { background: #f9a8d4; }
+    .dot-summer { background: var(--honey); }
+    .dot-autumn { background: #fb923c; }
+    .dot-winter { background: #93c5fd; }
+    .timeline-line { width: 10rem; height: 1px; background: linear-gradient(to right, rgba(201,130,28,0.3), rgba(201,130,28,0.1)); }
+
+    /* ── LOCATIONS ── */
+    #helyek { padding: 6rem 0; background: linear-gradient(to bottom, rgba(251,191,36,0.08), var(--cream)); }
+    @media (min-width: 1024px) { #helyek { padding: 8rem 0; } }
+
+    .section-subtitle { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .section-subtitle-icon {
+      width: 32px; height: 32px; border-radius: 0.75rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .icon-honey { background: rgba(201,130,28,0.15); }
+    .icon-forest { background: rgba(45,74,43,0.1); }
+    .section-subtitle h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--brown-dark); }
+
+    .markets-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 768px) { .markets-grid { grid-template-columns: repeat(3,1fr); } }
+
+    .market-card {
+      background: rgba(255,255,255,0.7); border-radius: 1rem; padding: 1.25rem;
+      border: 1px solid rgba(201,130,28,0.1); box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      transition: box-shadow 0.3s, border-color 0.3s;
+    }
+    .market-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); border-color: rgba(201,130,28,0.25); }
+    .market-name { font-family: var(--serif); font-size: 1.125rem; font-weight: 600; color: var(--brown-dark); margin-bottom: 0.75rem; }
+    .market-info { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .market-info-row { display: flex; align-items: center; gap: 0.5rem; font-family: var(--sans); font-size: 0.875rem; color: var(--brown-mid); }
+    .market-note {
+      display: inline-block; font-family: var(--sans); font-size: 0.75rem;
+      color: var(--honey); background: rgba(201,130,28,0.1);
+      padding: 3px 10px; border-radius: 9999px;
+    }
+
+    .stores-box {
+      background: rgba(45,74,43,0.05); border-radius: 1rem; padding: 1.5rem 2rem;
+      border: 1px solid rgba(45,74,43,0.1);
+    }
+    @media (min-width: 768px) { .stores-box { padding: 2rem; } }
+    .stores-desc { font-family: var(--sans); font-size: 0.875rem; color: var(--brown-mid); margin-bottom: 1.25rem; }
+    .stores-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .stores-list li { display: flex; align-items: flex-start; gap: 0.75rem; }
+    .stores-list-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--honey); margin-top: 8px; flex-shrink: 0; }
+    .stores-list span { font-family: var(--sans); font-size: 1rem; color: var(--brown-dark); }
+
+    .shipping-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 768px) { .shipping-grid { grid-template-columns: repeat(3,1fr); } }
+
+    .shipping-card {
+      background: rgba(255,255,255,0.7); border-radius: 1rem; padding: 1.25rem;
+      border: 1px solid rgba(201,130,28,0.1); box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      display: flex; flex-direction: column; gap: 0.75rem;
+      transition: box-shadow 0.3s;
+    }
+    .shipping-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+    .shipping-icon {
+      width: 40px; height: 40px; border-radius: 0.75rem;
+      background: rgba(201,130,28,0.1); display: flex; align-items: center; justify-content: center;
+    }
+    .shipping-name { font-family: var(--serif); font-size: 1.125rem; font-weight: 600; color: var(--brown-dark); }
+    .shipping-note { font-family: var(--sans); font-size: 0.75rem; color: var(--brown-mid); margin-top: 2px; }
+    .shipping-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 0.5rem; border-top: 1px solid rgba(201,130,28,0.1);
+    }
+    .shipping-time { font-family: var(--sans); font-size: 0.875rem; color: var(--brown-mid); }
+    .shipping-price { font-family: var(--serif); font-size: 1.125rem; font-weight: 600; color: var(--honey); }
+
+    .locations-sections { display: flex; flex-direction: column; gap: 3rem; }
+
+    /* ── TESTIMONIALS ── */
+    #velemenyek { padding: 6rem 0; background: linear-gradient(to bottom, var(--cream), rgba(251,191,36,0.1)); }
+    @media (min-width: 1024px) { #velemenyek { padding: 8rem 0; } }
+
+    .testimonials-header { text-align: center; margin-bottom: 3.5rem; }
+
+    .testimonials-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .testimonials-grid { grid-template-columns: repeat(3,1fr); } }
+
+    .testimonial-card {
+      background: rgba(255,255,255,0.7); border-radius: 1rem; padding: 1.75rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid rgba(201,130,28,0.1);
+      display: flex; flex-direction: column; gap: 1.25rem;
+      transition: box-shadow 0.3s;
+    }
+    .testimonial-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+    .testimonial-top { display: flex; align-items: flex-start; justify-content: space-between; }
+    .testimonial-quote-icon {
+      width: 40px; height: 40px; border-radius: 0.75rem;
+      background: rgba(201,130,28,0.1); display: flex; align-items: center; justify-content: center;
+    }
+    .stars { display: flex; gap: 4px; }
+    .star { color: var(--honey-light); font-size: 14px; }
+    .testimonial-text { font-family: var(--serif); font-size: 1.125rem; color: var(--brown-dark); font-style: italic; line-height: 1.7; flex: 1; }
+    .testimonial-author {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding-top: 0.75rem; border-top: 1px solid rgba(201,130,28,0.1);
+    }
+    .author-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(201,130,28,0.15); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .author-avatar span { font-family: var(--serif); font-size: 0.875rem; font-weight: 600; color: var(--honey); }
+    .author-name { font-family: var(--sans); font-size: 0.875rem; font-weight: 500; color: var(--brown-dark); }
+    .author-location { font-family: var(--sans); font-size: 0.75rem; color: var(--brown-mid); }
+
+    .rating-summary {
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+      margin-top: 3rem; padding: 1.5rem;
+      background: rgba(201,130,28,0.05); border-radius: 1rem; border: 1px solid rgba(201,130,28,0.15);
+    }
+    @media (min-width: 640px) { .rating-summary { flex-direction: row; justify-content: center; } }
+    .rating-score { font-family: var(--serif); font-size: 3rem; font-weight: 600; color: var(--honey); text-align: center; }
+    .rating-divider { display: none; width: 1px; height: 40px; background: rgba(201,130,28,0.2); }
+    @media (min-width: 640px) { .rating-divider { display: block; } }
+    .rating-desc { font-family: var(--sans); font-size: 0.875rem; color: var(--brown-mid); text-align: center; max-width: 18rem; }
+    @media (min-width: 640px) { .rating-desc { text-align: left; } }
+
+    /* ── NEWSLETTER ── */
+    #hirlevel { padding: 5rem 0; background: var(--cream); }
+    @media (min-width: 1024px) { #hirlevel { padding: 7rem 0; } }
+    .newsletter-max { max-width: 56rem; margin: 0 auto; }
+    .newsletter-box {
+      background: linear-gradient(135deg, rgba(201,130,28,0.08), rgba(232,181,71,0.05));
+      border-radius: 1rem; border: 1px solid rgba(201,130,28,0.2);
+      padding: 2rem; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    @media (min-width: 768px) { .newsletter-box { padding: 3rem; } }
+    .newsletter-icon {
+      width: 56px; height: 56px; border-radius: 1rem;
+      background: rgba(201,130,28,0.15); display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    .newsletter-h2 {
+      font-family: var(--serif); font-size: clamp(1.75rem, 3vw, 3rem);
+      font-weight: 600; color: var(--brown-dark); margin-bottom: 1rem; line-height: 1.2;
+    }
+    .newsletter-h2 .accent { color: var(--honey); font-style: italic; }
+    .newsletter-desc { font-family: var(--sans); font-size: 1rem; color: var(--brown-mid); max-width: 32rem; margin: 0 auto 2rem; line-height: 1.7; }
+    .newsletter-form { display: flex; flex-direction: column; gap: 0.75rem; max-width: 28rem; margin: 0 auto; }
+    @media (min-width: 640px) { .newsletter-form { flex-direction: row; } }
+    .newsletter-input {
+      flex: 1; background: rgba(255,255,255,0.8); border: 1px solid rgba(201,130,28,0.2);
+      border-radius: 0.75rem; padding: 0.75rem 1rem;
+      font-family: var(--sans); font-size: 0.875rem; color: var(--brown-dark);
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .newsletter-input::placeholder { color: rgba(122,92,58,0.5); }
+    .newsletter-input:focus { border-color: var(--honey); box-shadow: 0 0 0 3px rgba(201,130,28,0.1); }
+    .newsletter-legal { font-family: var(--sans); font-size: 0.75rem; color: rgba(122,92,58,0.5); margin-top: 1rem; }
+    .newsletter-success { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+    .newsletter-success-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(45,74,43,0.1); display: flex; align-items: center; justify-content: center;
+    }
+    .newsletter-success h3 { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--brown-dark); }
+    .newsletter-success p { font-family: var(--sans); font-size: 0.875rem; color: var(--brown-mid); }
+
+    /* ── CONTACT ── */
+    #kapcsolat { padding: 6rem 0; background: linear-gradient(to bottom, rgba(251,191,36,0.08), var(--cream)); }
+    @media (min-width: 1024px) { #kapcsolat { padding: 8rem 0; } }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; }
+    @media (min-width: 1024px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+
+    .contact-intro { font-family: var(--sans); font-size: 1rem; color: var(--brown-mid); line-height: 1.75; margin-bottom: 1.5rem; }
+    .contact-info-list { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+    .contact-info-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem; background: rgba(255,255,255,0.6); border-radius: 1rem;
+      border: 1px solid rgba(201,130,28,0.1); box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .contact-info-icon {
+      width: 36px; height: 36px; border-radius: 0.75rem;
+      background: rgba(201,130,28,0.1); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .contact-info-label { font-family: var(--sans); font-size: 0.75rem; font-weight: 600; color: var(--honey); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+    .contact-info-value { font-family: var(--sans); font-size: 0.875rem; color: var(--brown-dark); line-height: 1.5; white-space: pre-line; }
+
+    .map-placeholder {
+      aspect-ratio: 16/9; border-radius: 1rem; overflow: hidden;
+      background: rgba(251,191,36,0.15); border: 1px solid rgba(201,130,28,0.15);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: center;
+    }
+    .map-placeholder-inner { text-align: center; }
+    .map-placeholder p { font-family: var(--sans); font-size: 0.875rem; color: rgba(122,92,58,0.6); margin-top: 0.5rem; }
+    .map-placeholder small { font-family: var(--sans); font-size: 0.75rem; color: rgba(122,92,58,0.4); }
+
+    .contact-form-box {
+      background: rgba(255,255,255,0.6); border-radius: 1rem; padding: 1.75rem;
+      border: 1px solid rgba(201,130,28,0.1); box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-label {
+      display: block; font-family: var(--sans); font-size: 0.75rem; font-weight: 600;
+      color: var(--honey); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;
+    }
+    .form-input, .form-textarea {
+      width: 100%; background: rgba(255,255,255,0.8); border: 1px solid rgba(201,130,28,0.15);
+      border-radius: 0.75rem; padding: 0.75rem 1rem;
+      font-family: var(--sans); font-size: 0.875rem; color: var(--brown-dark);
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(122,92,58,0.5); }
+    .form-input:focus, .form-textarea:focus { border-color: var(--honey); box-shadow: 0 0 0 3px rgba(201,130,28,0.1); }
+    .form-textarea { resize: none; }
+    .btn-submit {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--honey); color: var(--cream);
+      font-family: var(--sans); font-size: 0.875rem; font-weight: 500;
+      padding: 0.875rem; border-radius: 0.75rem; border: none; cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: background 0.15s;
+    }
+    .btn-submit:hover { background: var(--honey-light); }
+    .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
+    .form-disclaimer { font-family: var(--sans); font-size: 0.75rem; color: rgba(122,92,58,0.5); text-align: center; margin-top: 1rem; }
+    .spinner {
+      width: 16px; height: 16px; border: 2px solid rgba(250,246,238,0.4);
+      border-top-color: var(--cream); border-radius: 50%; animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .form-success {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1.25rem; padding: 2.5rem; text-align: center; min-height: 300px;
+    }
+    .form-success-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: rgba(45,74,43,0.1); display: flex; align-items: center; justify-content: center;
+    }
+    .form-success h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--brown-dark); }
+    .form-success p { font-family: var(--sans); font-size: 0.875rem; color: var(--brown-mid); line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    body > footer { background: var(--brown-dark); color: rgba(250,246,238,0.8); }
+    .footer-main { padding: 4rem 0; }
+    @media (min-width: 1024px) { .footer-main { padding: 5rem 0; } }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
+    @media (min-width: 1024px) { .footer-grid { grid-template-columns: 1fr 1fr 1fr 1fr; gap: 2rem; } }
+
+    .footer-brand p {
+      font-family: var(--sans); font-size: 0.875rem; color: rgba(250,246,238,0.6);
+      line-height: 1.7; margin: 1rem 0 1.5rem;
+    }
+    .footer-logo { display: flex; align-items: center; gap: 10px; }
+    .footer-logo span { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--cream); }
+    .social-links { display: flex; gap: 0.75rem; }
+    .social-link {
+      width: 36px; height: 36px; border-radius: 0.75rem;
+      background: rgba(250,246,238,0.1); display: flex; align-items: center; justify-content: center;
+      color: rgba(250,246,238,0.8); text-decoration: none; transition: background 0.15s, color 0.15s;
+    }
+    .social-link:hover { background: rgba(201,130,28,0.3); color: var(--honey); }
+
+    .footer-col h3 {
+      font-family: var(--sans); font-size: 0.75rem; font-weight: 600;
+      color: var(--honey); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1.25rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-col button {
+      background: none; border: none; cursor: pointer;
+      font-family: var(--sans); font-size: 0.875rem; color: rgba(250,246,238,0.6);
+      text-align: left; transition: color 0.15s;
+    }
+    .footer-col button:hover { color: var(--honey); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(250,246,238,0.1);
+      padding: 1.25rem 0;
+    }
+    .footer-bottom-inner {
+      display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+    }
+    @media (min-width: 640px) { .footer-bottom-inner { flex-direction: row; justify-content: space-between; } }
+    .footer-copy { font-family: var(--sans); font-size: 0.75rem; color: rgba(250,246,238,0.4); }
+    .footer-demo { font-family: var(--sans); font-size: 0.75rem; color: rgba(250,246,238,0.3); }
+
+    /* ── FADE-IN ANIMATION ── */
+    .fade-in {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ NAVIGATION ═══ -->
+<header id="navbar">
+  <nav class="container">
+    <div class="nav-inner">
+      <a class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2L25 8.5V21.5L14 28L3 21.5V8.5L14 2Z" stroke="#C9821C" stroke-width="2" fill="none"/>
+          <path d="M14 7L21 11.25V19.75L14 24L7 19.75V11.25L14 7Z" fill="#C9821C" opacity="0.25"/>
+        </svg>
+        <span>Aranykaptár</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><button onclick="scrollTo('#rolunk')">Rólunk</button></li>
+        <li><button onclick="scrollTo('#termekek')">Mézeink</button></li>
+        <li><button onclick="scrollTo('#helyek')">Hol találsz minket</button></li>
+        <li><button onclick="scrollTo('#termekek')">Vásárlás</button></li>
+        <li><button onclick="scrollTo('#kapcsolat')">Kapcsolat</button></li>
+      </ul>
+
+      <div class="nav-cta">
+        <button class="btn-primary" onclick="scrollTo('#termekek')">Rendelés</button>
+      </div>
+
+      <button class="hamburger" id="hamburger-btn" aria-label="Menü megnyitása">
+        <svg id="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <svg id="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div id="mobile-overlay" onclick="closeMobileMenu()"></div>
+<div id="mobile-menu">
+  <div class="mobile-menu-header">
+    <div class="nav-logo">
+      <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><path d="M14 2L25 8.5V21.5L14 28L3 21.5V8.5L14 2Z" stroke="#C9821C" stroke-width="2" fill="none"/><path d="M14 7L21 11.25V19.75L14 24L7 19.75V11.25L14 7Z" fill="#C9821C" opacity="0.25"/></svg>
+      <span>Aranykaptár</span>
+    </div>
+    <button class="mobile-close" onclick="closeMobileMenu()" aria-label="Bezárás">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <nav>
+    <ul class="mobile-nav-links">
+      <li><button onclick="mobileNav('#rolunk')">Rólunk</button></li>
+      <li><button onclick="mobileNav('#termekek')">Mézeink</button></li>
+      <li><button onclick="mobileNav('#helyek')">Hol találsz minket</button></li>
+      <li><button onclick="mobileNav('#termekek')">Vásárlás</button></li>
+      <li><button onclick="mobileNav('#kapcsolat')">Kapcsolat</button></li>
+    </ul>
+  </nav>
+  <div class="mobile-menu-footer">
+    <button class="btn-primary" style="width:100%;justify-content:center;padding:.75rem" onclick="mobileNav('#termekek')">Rendelés</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ HERO ═══ -->
+<section id="fooldal">
+  <div class="hero-bg"></div>
+  <div class="hero-circle-1"></div>
+  <div class="hero-circle-2"></div>
+
+  <div class="container hero-inner">
+    <div class="hero-grid">
+
+      <div class="hero-text">
+        <p class="hero-eyebrow fade-in">1962 óta — Bakony, Veszprém megye</p>
+        <h1 class="hero-h1 fade-in fade-in-delay-1">
+          A méz, ahogy<br>
+          <span class="accent">a nagyapám</span><br>
+          csinálta.
+        </h1>
+        <p class="hero-sub fade-in fade-in-delay-2">
+          Három generáció kézműves méhészete a Bakony virágairól.
+          Vegyszermentes, lassan érlelt, hidegen pergetett.
+        </p>
+        <div class="hero-btns fade-in fade-in-delay-3">
+          <button class="btn-primary" onclick="scrollTo('#termekek')">
+            Mézeink megtekintése
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <button class="btn-outline" onclick="scrollTo('#kapcsolat')">Kapcsolatfelvétel</button>
+        </div>
+        <div class="hero-stats fade-in fade-in-delay-4">
+          <div class="hero-stat"><div class="hero-stat-val">60+</div><div class="hero-stat-label">év tapasztalat</div></div>
+          <div class="hero-stat"><div class="hero-stat-val">180</div><div class="hero-stat-label">kaptár</div></div>
+          <div class="hero-stat"><div class="hero-stat-val">100%</div><div class="hero-stat-label">vegyszermentes</div></div>
+        </div>
+      </div>
+
+      <div class="hero-image-wrap fade-in fade-in-delay-2">
+        <div style="position:relative">
+          <div class="hero-img-frame">
+            <img src="public/images/hero.jpg" alt="Prémium kézműves méz üveg fakanállal" />
+            <div class="hero-img-overlay"></div>
+          </div>
+          <div class="hero-badge">
+            <div class="hero-badge-icon">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 1.5L18 6.25V13.75L10 18.5L2 13.75V6.25L10 1.5Z" stroke="#C9821C" stroke-width="1.5" fill="#C9821C" fill-opacity="0.15"/></svg>
+            </div>
+            <div>
+              <div class="hero-badge-title">100% Természetes</div>
+              <div class="hero-badge-sub">Vegyszermentes méhészet</div>
+            </div>
+          </div>
+          <div class="hero-thumb">
+            <img src="public/images/kiskep.jpg" alt="Méhsejt közeli felvétel" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="scroll-indicator" onclick="scrollTo('#rolunk')" aria-label="Görgess le">
+    <span>Felfedezés</span>
+    <div class="scroll-arrow">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </button>
+</section>
+
+<!-- ═══════════════════════════════════════════ STORY ═══ -->
+<section id="rolunk">
+  <div class="container">
+    <div class="fade-in" style="margin-bottom:4rem">
+      <span class="section-eyebrow">A mi történetünk</span>
+      <h2 class="section-h2">Három generáció.<br><span class="accent">Egy szenvedély.</span></h2>
+    </div>
+
+    <div class="story-grid">
+      <div class="story-text fade-in">
+        <p>1962-ben Kovács István nagyapám egy kis bakonyi parcelláján telepített le az első 12 kaptárt. Nem üzletnek szánta — a természettel való együttélés volt ez, ahogyan a Bakony mindig is kínálta a maga kincseit. Az akác és a hárs virágzásával megtelt a levegő, és a méhek dolgoztak, ahogyan mindig tesznek.</p>
+        <p>1989-ben édesapám, Kovács Mihály vette át a kaptárokat — de nem csupán folytatta, fejlesztette is. Megőrizte a vegyszermentes hagyományt, és kiterjesztette a méhészetet 80 kaptárra. 2018-ban én, Kovács Bence kerültem a méhészet élére — agrármérnöki diplomával a zsebemben, de a szívemben a nagyapa titkával. Ma 180 kaptárral, 12 méz fajtával és ugyanolyan alázattal dolgozunk a természettel, mint hatvan éve.</p>
+        <blockquote>
+          <p>„A méhek nem tűrnek sietséget. Tőlük tanultam meg, hogy az igazi minőség nem gyártható — csak gondozható."</p>
+          <footer>— Kovács Bence, méhész</footer>
+        </blockquote>
+      </div>
+
+      <div class="fade-in fade-in-delay-1">
+        <div class="gen-card">
+          <div class="gen-photo grayscale"><img src="public/images/tulaj%203.jpg" alt="Kovács István nagyapa" /></div>
+          <div><span class="gen-label">Az alapító</span><div class="gen-name">Kovács István — 1962</div></div>
+        </div>
+        <div class="gen-card">
+          <div class="gen-photo sepia"><img src="public/images/tulaj%202.jpg" alt="Kovács Mihály édesapa" /></div>
+          <div><span class="gen-label">A folytatás</span><div class="gen-name">Kovács Mihály — 1989</div></div>
+        </div>
+        <div class="gen-card">
+          <div class="gen-photo"><img src="public/images/tulaj1.jpg" alt="Kovács Bence" /></div>
+          <div><span class="gen-label">Ma</span><div class="gen-name">Kovács Bence — 2018–</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid fade-in">
+      <div class="stat-cell"><span class="stat-val">60+</span><div class="stat-label">év tapasztalat</div></div>
+      <div class="stat-cell"><span class="stat-val">180</span><div class="stat-label">kaptár</div></div>
+      <div class="stat-cell"><span class="stat-val">12</span><div class="stat-label">méz fajta</div></div>
+      <div class="stat-cell"><span class="stat-val">100%</span><div class="stat-label">vegyszermentes</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ PRODUCTS ═══ -->
+<section id="termekek">
+  <div class="container">
+    <div class="products-header fade-in">
+      <span class="section-eyebrow">Termékeink</span>
+      <div class="products-title-row">
+        <h2 class="section-h2">A Bakony<span class="accent"> virágaiból</span></h2>
+        <p class="products-sub">Minden termékünket kézzel dolgozzuk fel, a hagyományos méhészeti módszerekkel.</p>
+      </div>
+    </div>
+
+    <div class="products-grid">
+      <div class="product-card fade-in">
+        <div class="product-img">
+          <img src="public/images/akac.jpg" alt="Akác méz" />
+          <div class="product-img-overlay"></div>
+          <span class="product-tag tag-honey">Legnépszerűbb</span>
+        </div>
+        <div class="product-body">
+          <div class="product-top">
+            <div><div class="product-name">Akác méz</div><div class="product-weight">500 g</div></div>
+            <span class="product-price">4 800 Ft</span>
+          </div>
+          <p class="product-desc">Lágy, virágos, klasszikus. A Bakony akácosaiból pergetett, kristálytiszta aranyszínű méz.</p>
+          <button class="btn-cart">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Kosárba
+          </button>
+        </div>
+      </div>
+
+      <div class="product-card fade-in fade-in-delay-1">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=500&q=80" alt="Hárs méz" />
+          <div class="product-img-overlay"></div>
+        </div>
+        <div class="product-body">
+          <div class="product-top">
+            <div><div class="product-name">Hárs méz</div><div class="product-weight">500 g</div></div>
+            <span class="product-price">5 400 Ft</span>
+          </div>
+          <p class="product-desc">Mentolos lehelet, gyógyhatású. A nyári hársfavirágzás különleges kincse.</p>
+          <button class="btn-cart"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Kosárba</button>
+        </div>
+      </div>
+
+      <div class="product-card fade-in fade-in-delay-2">
+        <div class="product-img">
+          <img src="public/images/vegyes%20vir%C3%A1g.jpg" alt="Vegyes virágméz" />
+          <div class="product-img-overlay"></div>
+          <span class="product-tag tag-season">Szezonális</span>
+        </div>
+        <div class="product-body">
+          <div class="product-top">
+            <div><div class="product-name">Vegyes virágméz</div><div class="product-weight">500 g</div></div>
+            <span class="product-price">4 200 Ft</span>
+          </div>
+          <p class="product-desc">Az évszak ízeinek tükre. Minden köteg egyedi — a méhek szabad röptének eredménye.</p>
+          <button class="btn-cart"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Kosárba</button>
+        </div>
+      </div>
+
+      <div class="product-card fade-in">
+        <div class="product-img">
+          <img src="public/images/gesztenye.jpg" alt="Gesztenye méz" />
+          <div class="product-img-overlay"></div>
+          <span class="product-tag tag-amber">Prémium</span>
+        </div>
+        <div class="product-body">
+          <div class="product-top">
+            <div><div class="product-name">Gesztenye méz</div><div class="product-weight">500 g</div></div>
+            <span class="product-price">6 200 Ft</span>
+          </div>
+          <p class="product-desc">Karakteres, kissé kesernyés. Erős ízvilág, amely meghódítja az igazi ínyenceket.</p>
+          <button class="btn-cart"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Kosárba</button>
+        </div>
+      </div>
+
+      <div class="product-card fade-in fade-in-delay-1">
+        <div class="product-img">
+          <img src="public/images/propolisz.jpg" alt="Propolisz tinktúra" />
+          <div class="product-img-overlay"></div>
+          <span class="product-tag tag-health">Egészség</span>
+        </div>
+        <div class="product-body">
+          <div class="product-top">
+            <div><div class="product-name">Propolisz tinktúra</div><div class="product-weight">30 ml</div></div>
+            <span class="product-price">4 500 Ft</span>
+          </div>
+          <p class="product-desc">Természetes immunerősítő. Kézzel gyűjtött propoliszból, alkoholos kivonatolással.</p>
+          <button class="btn-cart"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Kosárba</button>
+        </div>
+      </div>
+
+      <div class="product-card fade-in fade-in-delay-2">
+        <div class="product-img">
+          <img src="public/images/gyertya.jpg" alt="Méhviasz gyertyacsomag" />
+          <div class="product-img-overlay"></div>
+          <span class="product-tag tag-gift">Ajándék</span>
+        </div>
+        <div class="product-body">
+          <div class="product-top">
+            <div><div class="product-name">Méhviasz gyertyacsomag</div><div class="product-weight">3 db</div></div>
+            <span class="product-price">5 800 Ft</span>
+          </div>
+          <p class="product-desc">Tiszta, illatos, kézzel öntött. Természetes méhviaszból készült, vegyszermentes gyertyák.</p>
+          <button class="btn-cart"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Kosárba</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="products-disclaimer">*Demo oldal, fiktív méhészet. Az árak és termékek illusztrációs célúak.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ CALENDAR ═══ -->
+<section id="nap">
+  <div class="container">
+    <div class="calendar-header fade-in">
+      <span class="section-eyebrow">A méh éve</span>
+      <h2 class="section-h2">Mikor mit <span class="accent">szüretelünk?</span></h2>
+      <p class="calendar-sub">A méhészeti év nem naptári év — a virágzás ritmusát követi. Minden évszak más kincset hoz a Bakony erdőiből.</p>
+    </div>
+
+    <div class="seasons-grid">
+      <div class="season-card season-spring fade-in">
+        <div class="season-icon-wrap">
+          <div class="season-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round"><path d="M12 22V12M12 12C12 7 7 2 2 2s3 10 10 10M12 12c0-5 5-10 10-10s-3 10-10 10"/></svg>
+          </div>
+          <div><div class="season-name">Tavasz</div><div class="season-months season-spring">március – május</div></div>
+        </div>
+        <h3 class="season-title">Akác virágzás</h3>
+        <p class="season-desc">A méhészet legizgalmasabb időszaka. A repce és az akác egymás után nyílik, a méhek szüntelenül dolgoznak.</p>
+        <div class="season-tags"><span class="season-tag">Repceméz</span><span class="season-tag">Akácméz</span></div>
+      </div>
+
+      <div class="season-card season-summer fade-in fade-in-delay-1">
+        <div class="season-icon-wrap">
+          <div class="season-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </div>
+          <div><div class="season-name">Nyár</div><div class="season-months season-summer">június – augusztus</div></div>
+        </div>
+        <h3 class="season-title">Hárs és vegyes virág</h3>
+        <p class="season-desc">A Bakony nyarán a hárs illata tölti meg a levegőt. Gazdag, mézes nyarak, ahol minden kaptár tele van elevenséggel.</p>
+        <div class="season-tags"><span class="season-tag">Hársméz</span><span class="season-tag">Vegyes virágméz</span></div>
+      </div>
+
+      <div class="season-card season-autumn fade-in fade-in-delay-2">
+        <div class="season-icon-wrap">
+          <div class="season-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          </div>
+          <div><div class="season-name">Ősz</div><div class="season-months season-autumn">szeptember – október</div></div>
+        </div>
+        <h3 class="season-title">Gesztenye és aranyvessző</h3>
+        <p class="season-desc">Az őszi méhészet kincse a gesztenye jellegzetes, karakteres mézével. A méhcsaládok felkészülnek a télre.</p>
+        <div class="season-tags"><span class="season-tag">Gesztenyeméz</span><span class="season-tag">Késői vegyes</span></div>
+      </div>
+
+      <div class="season-card season-winter fade-in fade-in-delay-3">
+        <div class="season-icon-wrap">
+          <div class="season-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+          <div><div class="season-name">Tél</div><div class="season-months season-winter">november – február</div></div>
+        </div>
+        <h3 class="season-title">Pihenés és gondoskodás</h3>
+        <p class="season-desc">A méhcsaládok téli álomba szenderülnek, a méhész gondoskodó munkája azonban nem áll meg: kaptárvizsgálatok, karbantartás.</p>
+        <div class="season-tags"><span class="season-tag">Kaptárok gondozása</span><span class="season-tag">Méhcsalád védelem</span></div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-dot dot-spring"></div>
+      <div class="timeline-line"></div>
+      <div class="timeline-dot dot-summer"></div>
+      <div class="timeline-line"></div>
+      <div class="timeline-dot dot-autumn"></div>
+      <div class="timeline-line"></div>
+      <div class="timeline-dot dot-winter"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ LOCATIONS ═══ -->
+<section id="helyek">
+  <div class="container">
+    <div class="fade-in" style="margin-bottom:4rem">
+      <span class="section-eyebrow">Vásárlási helyek</span>
+      <h2 class="section-h2">Találkozzunk<span class="accent"> személyesen</span></h2>
+    </div>
+
+    <div class="locations-sections">
+      <div class="fade-in">
+        <div class="section-subtitle">
+          <div class="section-subtitle-icon icon-honey">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Vásárok és piacok</h3>
+        </div>
+        <div class="markets-grid">
+          <div class="market-card">
+            <div class="market-name">Veszprémi Termelői Piac</div>
+            <div class="market-info">
+              <div class="market-info-row"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Minden szombat · 7:00 – 12:00</div>
+              <div class="market-info-row"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Veszprém, Piac tér</div>
+            </div>
+            <span class="market-note">Rendszeres jelenlét</span>
+          </div>
+          <div class="market-card">
+            <div class="market-name">Bakony Manufaktúra Vásár</div>
+            <div class="market-info">
+              <div class="market-info-row"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Havonta egyszer · Változó</div>
+              <div class="market-info-row"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Zirc, Apátság előtere</div>
+            </div>
+            <span class="market-note">Előzetesen érdeklődjön</span>
+          </div>
+          <div class="market-card">
+            <div class="market-name">Budapesti Fény utcai Piac</div>
+            <div class="market-info">
+              <div class="market-info-row"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Kéthetente szombaton · 8:00 – 13:00</div>
+              <div class="market-info-row"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Budapest, II. ker.</div>
+            </div>
+            <span class="market-note">Páros hétvégéken</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stores-box fade-in">
+        <div class="section-subtitle">
+          <div class="section-subtitle-icon icon-forest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2D4A2B" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Bio boltok, ahol megtalálsz minket</h3>
+        </div>
+        <p class="stores-desc">3 helyi bio-boltban is kapható a mézünk Veszprém megyében:</p>
+        <ul class="stores-list">
+          <li><span class="stores-list-dot"></span><span>Bakony Bio Bolt — Veszprém, Házgyári út 5.</span></li>
+          <li><span class="stores-list-dot"></span><span>Zöld Kosár Manufaktúra — Pápa, Fő u. 22.</span></li>
+          <li><span class="stores-list-dot"></span><span>Erdei Ajándék — Zirc, Rákóczi tér 3.</span></li>
+        </ul>
+      </div>
+
+      <div class="fade-in">
+        <div class="section-subtitle">
+          <div class="section-subtitle-icon icon-honey">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3>Házhozszállítás</h3>
+        </div>
+        <div class="shipping-grid">
+          <div class="shipping-card">
+            <div class="shipping-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+            <div><div class="shipping-name">Foxpost csomagpont</div><div class="shipping-note">Elérhető csomagpontnál átvétel</div></div>
+            <div class="shipping-bottom"><span class="shipping-time">1–2 munkanap</span><span class="shipping-price">1 290 Ft</span></div>
+          </div>
+          <div class="shipping-card">
+            <div class="shipping-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+            <div><div class="shipping-name">MPL Házhoz szállítás</div><div class="shipping-note">Kényelmesen az ajtódig</div></div>
+            <div class="shipping-bottom"><span class="shipping-time">2–3 munkanap</span><span class="shipping-price">1 590 Ft</span></div>
+          </div>
+          <div class="shipping-card">
+            <div class="shipping-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><div class="shipping-name">Személyes átvétel</div><div class="shipping-note">Bakonyszentlászló, Erdő utca 12.</div></div>
+            <div class="shipping-bottom"><span class="shipping-time">Előzetes egyeztetéssel</span><span class="shipping-price">Ingyenes</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ TESTIMONIALS ═══ -->
+<section id="velemenyek">
+  <div class="container">
+    <div class="testimonials-header fade-in">
+      <span class="section-eyebrow">Vásárlóink mondják</span>
+      <h2 class="section-h2">Igazi ízek, <span class="accent">igazi visszajelzések</span></h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-top">
+          <div class="testimonial-quote-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg></div>
+          <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        </div>
+        <p class="testimonial-text">„Soha nem ettem még ilyen tiszta akácmézet. A nagymamám konyhájára emlékeztet — pont olyan illatos, pont olyan aranyos. Évek óta minden héten rendelek."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"><span>T</span></div>
+          <div><div class="author-name">Tóthné Erzsébet</div><div class="author-location">Budapest</div></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in fade-in-delay-1">
+        <div class="testimonial-top">
+          <div class="testimonial-quote-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg></div>
+          <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        </div>
+        <p class="testimonial-text">„Karácsonyra az egész családnak Aranykaptár csomagokat rendeltünk. Mindenki rajongott érte — a gyerekek, a nagyszülők, mindenki. Idén is ez lesz az ajándék."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"><span>N</span></div>
+          <div><div class="author-name">Nagy Péter</div><div class="author-location">Veszprém</div></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in fade-in-delay-2">
+        <div class="testimonial-top">
+          <div class="testimonial-quote-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg></div>
+          <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        </div>
+        <p class="testimonial-text">„A propolisz tinktúra a téli arzenálom nélkülözhetetlen alapeleme lett. Orvosként nem könnyen mondok ilyet, de a hatását magamon is tapasztalom. Komolyan ajánlom."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"><span>S</span></div>
+          <div><div class="author-name">Dr. Szabó Andrea</div><div class="author-location">Pápa</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rating-summary fade-in">
+      <div>
+        <div class="rating-score">5.0</div>
+        <div class="stars" style="justify-content:center"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      </div>
+      <div class="rating-divider"></div>
+      <p class="rating-desc">Átlagos értékelésünk 200+ visszajelzés alapján. Büszkék vagyunk minden egyes vásárlói bizalomra.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ NEWSLETTER ═══ -->
+<section id="hirlevel">
+  <div class="container newsletter-max">
+    <div class="newsletter-box fade-in">
+      <div class="newsletter-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <h2 class="newsletter-h2">Tudd meg elsőként,<br><span class="accent">mikor van friss méz</span></h2>
+      <p class="newsletter-desc">Évente 4–5 hírlevelet küldünk — szüretelési idényekkor, új termékeknél, vásári eseményeknél. <strong style="color:var(--brown-dark);font-weight:500">Spamet soha.</strong></p>
+
+      <div id="newsletter-form-wrap">
+        <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+          <input type="email" class="newsletter-input" id="newsletter-email" placeholder="email@pelda.hu" required />
+          <button type="submit" class="btn-primary" id="newsletter-btn">
+            Feliratkozás
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+        <p class="newsletter-legal">Bármikor leiratkozhatsz — egyetlen kattintással.</p>
+      </div>
+
+      <div id="newsletter-success" style="display:none" class="newsletter-success">
+        <div class="newsletter-success-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D4A2B" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>Köszönjük a feliratkozást!</h3>
+        <p>Értesítünk, amint friss méz van a kaptárból.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ CONTACT ═══ -->
+<section id="kapcsolat">
+  <div class="container">
+    <div class="fade-in" style="margin-bottom:3.5rem">
+      <span class="section-eyebrow">Elérhetőség</span>
+      <h2 class="section-h2">Írj nekünk<span class="accent"> bátran</span></h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="fade-in">
+        <p class="contact-intro">Kérdésed van? Rendelést szeretnél leadni személyesen? Szívesen válaszolunk minden megkeresésre — általában 1–2 munkanapon belül.</p>
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><div class="contact-info-label">Cím</div><div class="contact-info-value">8425 Bakonyszentlászló, Erdő utca 12.</div></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.1a16 16 0 006 6l.62-.62a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div><div class="contact-info-label">Telefon</div><div class="contact-info-value">+36 30 123 4567</div></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div><div class="contact-info-label">E-mail</div><div class="contact-info-value">hello@aranykaptar.hu</div></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9821C" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><div class="contact-info-label">Nyitvatartás (méhészetnél)</div><div class="contact-info-value">Szombat 9:00 – 13:00&#10;(előzetes egyeztetéssel)</div></div>
+          </div>
+        </div>
+        <div class="map-placeholder">
+          <div class="map-placeholder-inner">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(201,130,28,0.4)" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <p>Bakonyszentlászló, Veszprém megye</p>
+            <small>[Térkép integráció itt]</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-in fade-in-delay-1">
+        <div id="contact-form-wrap" class="contact-form-box">
+          <form onsubmit="handleContact(event)">
+            <div class="form-group">
+              <label class="form-label">Név</label>
+              <input name="name" type="text" class="form-input" placeholder="Kovács János" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">E-mail</label>
+              <input name="email" type="email" class="form-input" placeholder="email@pelda.hu" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Üzenet</label>
+              <textarea name="message" class="form-textarea" rows="5" placeholder="Kérdeznék az akácmézről, lehetséges-e házhozszállítás..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit" id="contact-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Üzenet küldése
+            </button>
+            <p class="form-disclaimer">*Demo oldal, fiktív méhészet — az üzenet valójában nem kerül elküldésre.</p>
+          </form>
+        </div>
+        <div id="contact-success" class="contact-form-box form-success" style="display:none">
+          <div class="form-success-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2D4A2B" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>Köszönjük az üzenetet!</h3>
+          <p>1–2 munkanapon belül visszaírunk a megadott e-mail-címre.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ FOOTER ═══ -->
+<footer>
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 2L25 8.5V21.5L14 28L3 21.5V8.5L14 2Z" stroke="#C9821C" stroke-width="2" fill="none"/><path d="M14 7L21 11.25V19.75L14 24L7 19.75V11.25L14 7Z" fill="#C9821C" opacity="0.25"/></svg>
+            <span>Aranykaptár</span>
+          </div>
+          <p>Három generáció kézműves méhészete a Bakony virágairól. Vegyszermentes, lassan érlelt, hidegen pergetett méz 1962 óta.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Termékek</h3>
+          <ul>
+            <li><button onclick="scrollTo('#termekek')">Akác méz</button></li>
+            <li><button onclick="scrollTo('#termekek')">Hárs méz</button></li>
+            <li><button onclick="scrollTo('#termekek')">Gesztenye méz</button></li>
+            <li><button onclick="scrollTo('#termekek')">Propolisz tinktúra</button></li>
+            <li><button onclick="scrollTo('#termekek')">Méhviasz gyertya</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Méhészetünk</h3>
+          <ul>
+            <li><button onclick="scrollTo('#rolunk')">Rólunk</button></li>
+            <li><button onclick="scrollTo('#nap')">Szezonális naptár</button></li>
+            <li><button onclick="scrollTo('#rolunk')">Kovács Bence</button></li>
+            <li><button onclick="scrollTo('#rolunk')">1962 óta</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Vásárlás</h3>
+          <ul>
+            <li><button onclick="scrollTo('#helyek')">Hol találsz minket</button></li>
+            <li><button onclick="scrollTo('#helyek')">Szállítás</button></li>
+            <li><button onclick="scrollTo('#kapcsolat')">Kapcsolat</button></li>
+            <li><button onclick="scrollTo('#hirlevel')">Hírlevél</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="footer-bottom-inner">
+        <p class="footer-copy">© 2026 Aranykaptár Méhészet. Minden jog fenntartva.</p>
+        <span class="footer-demo">Demo oldal — fiktív méhészet</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll helper
+  function scrollTo(id) {
+    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  // Mobile menu
+  document.getElementById('hamburger-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.add('open');
+    document.getElementById('mobile-overlay').classList.add('open');
+    document.getElementById('icon-menu').style.display = 'none';
+    document.getElementById('icon-close').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  });
+
+  function closeMobileMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('mobile-overlay').classList.remove('open');
+    document.getElementById('icon-menu').style.display = 'block';
+    document.getElementById('icon-close').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  function mobileNav(id) {
+    closeMobileMenu();
+    setTimeout(() => scrollTo(id), 100);
+  }
+
+  // Intersection Observer for fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Newsletter form
+  async function handleNewsletter(e) {
+    e.preventDefault();
+    const btn = document.getElementById('newsletter-btn');
+    btn.innerHTML = '<span class="spinner"></span>';
+    btn.disabled = true;
+    await new Promise(r => setTimeout(r, 800));
+    document.getElementById('newsletter-form-wrap').style.display = 'none';
+    document.getElementById('newsletter-success').style.display = 'flex';
+  }
+
+  // Contact form
+  async function handleContact(e) {
+    e.preventDefault();
+    const btn = document.getElementById('contact-btn');
+    btn.innerHTML = '<span class="spinner"></span>';
+    btn.disabled = true;
+    await new Promise(r => setTimeout(r, 900));
+    document.getElementById('contact-form-wrap').style.display = 'none';
+    document.getElementById('contact-success').style.display = 'flex';
+  }
+</script>
+</body>
+</html>
